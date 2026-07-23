@@ -1,29 +1,38 @@
-# EULE MCP Wiki
+# EULE MCP
 
-EULE MCP connects AI coding assistants to a live Autodesk Revit model through the Model Context Protocol (MCP). It combines a modeless Revit add-in, a local STDIO bridge, explicit approval controls, and a broad set of tools for model queries, electrical engineering, documentation, coordination, QA, reporting, and company workflows.
+**EULE MCP** is a local Model Context Protocol connector for Autodesk Revit. It lets supported AI clients inspect an open model, run discipline-specific checks, prepare reports, and perform controlled changes through Revit's supported API execution path.
 
-## Start here
+The system consists of a modeless Revit add-in, a local STDIO bridge, per-Revit-process named pipes, explicit approval controls, and 176 exposed MCP tools.
 
-- New user: follow [Getting Started](Getting-Started).
-- Revit or add-in developer: read [Architecture](Architecture), [Safety and Approvals](Safety-and-Approvals), and [Compatibility](Compatibility).
-- Looking for capabilities: see [Tools and Workflows](Tools-and-Workflows).
-- Running company QA: see [Configuration and Company Workflows](Configuration-and-Company-Workflows).
-- Building or validating changes: see [Development and Testing](Development-and-Testing).
-- Something is not working: see [Troubleshooting](Troubleshooting).
+## Choose a starting point
 
-## What the connector can do
+| I want to… | Start here |
+|---|---|
+| Install and connect EULE MCP | [Getting Started](Getting-Started) |
+| Deploy it to a team | [Installation and Deployment](Installation-and-Deployment) |
+| Understand the connector window | [Connector Window and Logging](Connector-Window-and-Logging) |
+| Browse everything it can do | [Tools and Workflows](Tools-and-Workflows) |
+| Copy practical prompts and JSON | [Examples and Recipes](Examples-and-Recipes) |
+| Understand approvals and model safety | [Safety and Approvals](Safety-and-Approvals) |
+| Configure company QA workflows | [Configuration and Company Workflows](Configuration-and-Company-Workflows) |
+| Develop or extend the connector | [Architecture](Architecture) and [Development and Testing](Development-and-Testing) |
+| Fix a problem | [Troubleshooting](Troubleshooting) |
 
-The current tool surface covers:
+## Capability map
 
-- general element queries, grouping, parameters, selection, and Excel export;
-- electrical circuit discovery, editing, QA, dashboards, voltage-drop preparation, and fire-alarm workflows;
-- views, sheets, schedules, revisions, placement, naming, and controlled deletion;
-- hard-clash and clearance coordination with review and reporting;
-- parameter QA, delivery checks, issue reports, HTML dashboards, and reusable skills;
-- local file, Excel, standards-index, and scoped configuration operations;
-- controlled family generation and IFC Space-to-Room workflows where supported.
-
-For the complete current catalog and example prompts, use the repository [README](https://github.com/RaulKalev/EULE_MCP/blob/main/README.md#available-tools).
+| Area | Exposed tools | Documentation |
+|---|---:|---|
+| General queries and model interaction | 25 | [Reference](Tool-Reference-General-Queries) |
+| Tagging and annotation | 15 | [Reference](Tool-Reference-Tagging-Annotation) |
+| Electrical | 47 | [Reference](Tool-Reference-Electrical) |
+| Views, sheets, and documentation | 24 | [Reference](Tool-Reference-Documentation) |
+| Coordination and clash detection | 15 | [Reference](Tool-Reference-Coordination) |
+| Skills and parameter QA | 16 | [Reference](Tool-Reference-Skills-QA) |
+| Issue reports and delivery QA | 6 | [Reference](Tool-Reference-Reports-Delivery) |
+| Standards lookup | 5 | [Reference](Tool-Reference-Standards) |
+| Files, Excel, and configuration | 16 | [Reference](Tool-Reference-Files-Excel-Configuration) |
+| Family creation and IFC | 7 | [Reference](Tool-Reference-Family-IFC) |
+| **Total** | **176** | [Complete catalog](Tools-and-Workflows) |
 
 ## Supported environment
 
@@ -33,24 +42,25 @@ For the complete current catalog and example prompts, use the repository [README
 | Revit 2024 | .NET Framework 4.8 | Primary target; all current tools except IFC Space-to-Room |
 | Revit 2021–2025 | .NET Framework 4.8 | Backporting boundary; not every version is packaged or feature-complete |
 
-Supported MCP clients are Claude Code, Codex CLI, and Antigravity CLI. All clients launch the same local `RevitMCP.Bridge.exe`.
+Supported clients are Claude Code, Codex CLI, and Antigravity CLI. They all launch the same local `RevitMCP.Bridge.exe`.
 
-## Project principles
+## Design principles
 
 - Revit model writes run through `ExternalEvent` and inside a `Transaction`.
-- The connector UI is modeless, so Revit remains interactive.
-- Write operations are visible to the Revit user and can require explicit approval.
-- Destructive view and sheet deletion always requires manual approval.
-- Shared and legacy code remains backportable toward Revit 2021 and C# 7.3.
+- The connector window remains modeless so Revit stays interactive.
+- Write requests are visible to the Revit user and can require approval.
+- Destructive operations remain approval-gated.
+- Detailed queries use pagination, narrowing requirements, and response guards.
 - Company master skills are never modified automatically by an agent.
+- The bridge and add-in stay local; no cloud model upload is required by the connector.
 
-## Source of truth
+## Documentation sources
 
-The wiki is an entry point. These repository documents remain authoritative for details that evolve with the code:
+The wiki is the user and developer documentation hub. Repository documents remain the deeper source for implementation-sensitive policies:
 
-- [README.md](https://github.com/RaulKalev/EULE_MCP/blob/main/README.md) — capabilities, tools, prompts, and project overview
-- [INSTALL.md](https://github.com/RaulKalev/EULE_MCP/blob/main/INSTALL.md) — installation commands
-- [TESTING.md](https://github.com/RaulKalev/EULE_MCP/blob/main/TESTING.md) — smoke-test matrix
-- [docs/compatibility.md](https://github.com/RaulKalev/EULE_MCP/blob/main/docs/compatibility.md) — framework and language compatibility
-- [docs/execution-safety.md](https://github.com/RaulKalev/EULE_MCP/blob/main/docs/execution-safety.md) — queue, approval, cancellation, and transaction guarantees
+- [`INSTALL.md`](https://github.com/RaulKalev/EULE_MCP/blob/main/INSTALL.md) — installer commands and manifests
+- [`TESTING.md`](https://github.com/RaulKalev/EULE_MCP/blob/main/TESTING.md) — smoke-test matrix
+- [`docs/execution-safety.md`](https://github.com/RaulKalev/EULE_MCP/blob/main/docs/execution-safety.md) — execution guarantees
+- [`docs/compatibility.md`](https://github.com/RaulKalev/EULE_MCP/blob/main/docs/compatibility.md) — framework and API compatibility
 
+The exposed tool catalog is derived from `RevitMCP.Bridge/RevitMcpTools.cs`; add-in registrations that are consolidated behind one MCP schema are not counted as separate client-facing tools.

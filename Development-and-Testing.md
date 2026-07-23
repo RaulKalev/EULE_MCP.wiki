@@ -50,8 +50,20 @@ Always include these areas when they are affected:
 - Extract pure planning/validation logic for tests.
 - Add cancellation checks around batches.
 - Use the existing transaction runner and commit guard for writes.
-- Update the bridge exposure, README catalog, and `TESTING.md` coverage matrix.
+- Update the bridge exposure, the matching wiki tool-reference page, and the `TESTING.md` coverage matrix.
 - Check whether an existing consolidated tool should be extended before introducing a new schema.
+
+## Documentation maintenance
+
+The client-facing tool source of truth is the set of `McpServerTool` attributes in `RevitMCP.Bridge/RevitMcpTools.cs`. The wiki groups those exposed tools by capability. Add-in registrations hidden behind a consolidated bridge schema do not count as separate MCP tools.
+
+When adding or consolidating tools:
+
+1. update the bridge name and description;
+2. update the matching tool-reference table and category count;
+3. update [Tools and Workflows](Tools-and-Workflows) and [Home](Home) if the category total changes;
+4. add or revise a practical example when the workflow is not self-evident;
+5. keep the README as an overview and link into the wiki instead of duplicating the catalog.
 
 ## Code constraints
 

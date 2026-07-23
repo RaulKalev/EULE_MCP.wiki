@@ -2,17 +2,37 @@
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
-- [Architecture](Architecture)
+- [Installation and Deployment](Installation-and-Deployment)
+- [Connector Window and Logging](Connector-Window-and-Logging)
+- [Examples and Recipes](Examples-and-Recipes)
+
+## Tool Reference
+
+- [Catalog Overview](Tools-and-Workflows)
+- [General Queries](Tool-Reference-General-Queries)
+- [Tagging and Annotation](Tool-Reference-Tagging-Annotation)
+- [Electrical](Tool-Reference-Electrical)
+- [Views and Sheets](Tool-Reference-Documentation)
+- [Coordination](Tool-Reference-Coordination)
+- [Skills and QA](Tool-Reference-Skills-QA)
+- [Reports and Delivery](Tool-Reference-Reports-Delivery)
+- [Standards](Tool-Reference-Standards)
+- [Files, Excel, Configuration](Tool-Reference-Files-Excel-Configuration)
+- [Family Creation and IFC](Tool-Reference-Family-IFC)
+
+## Administration
+
 - [Safety and Approvals](Safety-and-Approvals)
-- [Tools and Workflows](Tools-and-Workflows)
-- [Configuration and Company Workflows](Configuration-and-Company-Workflows)
+- [Company Workflows](Configuration-and-Company-Workflows)
 - [Compatibility](Compatibility)
-- [Development and Testing](Development-and-Testing)
 - [Troubleshooting](Troubleshooting)
+
+## Development
+
+- [Architecture](Architecture)
+- [Development and Testing](Development-and-Testing)
 
 ---
 
 - [Repository](https://github.com/RaulKalev/EULE_MCP)
-- [Current tool catalog](https://github.com/RaulKalev/EULE_MCP/blob/main/README.md#available-tools)
-- [Open an issue](https://github.com/RaulKalev/EULE_MCP/issues)
-
+- [Issues](https://github.com/RaulKalev/EULE_MCP/issues)

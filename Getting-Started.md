@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide covers a local developer installation. Team deployments can use the `RevitMCP.Setup` application and a shared package directory instead.
+This guide covers the shortest local developer installation. For permanent and team installations, use [Installation and Deployment](Installation-and-Deployment).
 
 ## 1. Prerequisites
 
@@ -86,9 +86,11 @@ List the open Revit instances, then count the elements in the active model by ca
 
 Before trying writes, read [Safety and Approvals](Safety-and-Approvals).
 
-## Team deployment
+## Next steps
 
-`RevitMCP.Setup` is a modeless-independent WPF setup application for selecting a shared package, installing the add-in, checking supported clients, and merging MCP registrations. Maintainers publish the prepared package with `RevitMCP.Config\Install\Publish-To-Dropbox.bat`.
-
-For exact script behavior and current paths, consult [INSTALL.md](https://github.com/RaulKalev/EULE_MCP/blob/main/INSTALL.md) and the [README deployment section](https://github.com/RaulKalev/EULE_MCP/blob/main/README.md#getting-started).
+- Learn the window and log locations in [Connector Window and Logging](Connector-Window-and-Logging).
+- Read [Safety and Approvals](Safety-and-Approvals) before model changes.
+- Browse [Tools and Workflows](Tools-and-Workflows).
+- Copy practical requests from [Examples and Recipes](Examples-and-Recipes).
+- Use [Installation and Deployment](Installation-and-Deployment) for permanent or team setups.
 
