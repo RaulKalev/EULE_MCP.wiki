@@ -12,7 +12,7 @@
 - [General Queries](Tool-Reference-General-Queries)
 - [Tagging and Annotation](Tool-Reference-Tagging-Annotation)
 - [Electrical](Tool-Reference-Electrical)
-- [Views and Sheets](Tool-Reference-Documentation)
+- [Views, Sheets, and CAD](Tool-Reference-Documentation)
 - [Coordination](Tool-Reference-Coordination)
 - [Skills and QA](Tool-Reference-Skills-QA)
 - [Reports and Delivery](Tool-Reference-Reports-Delivery)

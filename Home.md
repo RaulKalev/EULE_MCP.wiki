@@ -2,7 +2,7 @@
 
 **EULE MCP** is a local Model Context Protocol connector for Autodesk Revit. It lets supported AI clients inspect an open model, run discipline-specific checks, prepare reports, and perform controlled changes through Revit's supported API execution path.
 
-The system consists of a modeless Revit add-in, a local STDIO bridge, per-Revit-process named pipes, explicit approval controls, and 176 exposed MCP tools.
+The system consists of a modeless Revit add-in, a local STDIO bridge, per-Revit-process named pipes, explicit approval controls, and 181 exposed MCP tools.
 
 ## Choose a starting point
 
@@ -25,14 +25,14 @@ The system consists of a modeless Revit add-in, a local STDIO bridge, per-Revit-
 | General queries and model interaction | 25 | [Reference](Tool-Reference-General-Queries) |
 | Tagging and annotation | 15 | [Reference](Tool-Reference-Tagging-Annotation) |
 | Electrical | 47 | [Reference](Tool-Reference-Electrical) |
-| Views, sheets, and documentation | 24 | [Reference](Tool-Reference-Documentation) |
+| Views, sheets, CAD, and documentation | 29 | [Reference](Tool-Reference-Documentation) |
 | Coordination and clash detection | 15 | [Reference](Tool-Reference-Coordination) |
 | Skills and parameter QA | 16 | [Reference](Tool-Reference-Skills-QA) |
 | Issue reports and delivery QA | 6 | [Reference](Tool-Reference-Reports-Delivery) |
 | Standards lookup | 5 | [Reference](Tool-Reference-Standards) |
 | Files, Excel, and configuration | 16 | [Reference](Tool-Reference-Files-Excel-Configuration) |
 | Family creation and IFC | 7 | [Reference](Tool-Reference-Family-IFC) |
-| **Total** | **176** | [Complete catalog](Tools-and-Workflows) |
+| **Total** | **181** | [Complete catalog](Tools-and-Workflows) |
 
 ## Supported environment
 
@@ -62,5 +62,6 @@ The wiki is the user and developer documentation hub. Repository documents remai
 - [`TESTING.md`](https://github.com/RaulKalev/EULE_MCP/blob/main/TESTING.md) — smoke-test matrix
 - [`docs/execution-safety.md`](https://github.com/RaulKalev/EULE_MCP/blob/main/docs/execution-safety.md) — execution guarantees
 - [`docs/compatibility.md`](https://github.com/RaulKalev/EULE_MCP/blob/main/docs/compatibility.md) — framework and API compatibility
+- [`docs/cad-management.md`](https://github.com/RaulKalev/EULE_MCP/blob/main/docs/cad-management.md) — CAD import/layer tool schema and safety behavior
 
 The exposed tool catalog is derived from `RevitMCP.Bridge/RevitMcpTools.cs`; add-in registrations that are consolidated behind one MCP schema are not counted as separate client-facing tools.

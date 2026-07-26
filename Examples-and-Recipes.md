@@ -125,6 +125,45 @@ Preview renaming the selected views from the supplied mapping table.
 Preview deleting the empty sheets and show every dependency before asking for approval.
 ```
 
+## CAD imports and layers
+
+Inspect the active view before changing anything:
+
+```text
+List every CAD import and layer in the active view. Include visibility,
+halftone, line color, line weight, and line pattern. Tell me whether the
+settings come from the view or its template.
+```
+
+Preview a narrow layer change:
+
+```json
+{
+  "changes": [
+    {
+      "importName": "site.dwg",
+      "layerName": "A-WALL",
+      "visible": true,
+      "halftone": true,
+      "lineColor": "#808080",
+      "lineWeight": 2
+    }
+  ],
+  "viewId": 0,
+  "useViewTemplate": true
+}
+```
+
+Copy effective CAD settings between views:
+
+```text
+Preview copying all CAD import and layer settings from view 12345 to views
+23456 and 34567. Show which view templates would actually be modified.
+```
+
+The write tools require approval. Always use the matching preview first,
+especially when a view template is the settings owner.
+
 ## Coordination
 
 ```text

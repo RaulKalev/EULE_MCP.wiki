@@ -1,6 +1,6 @@
 # Tools and Workflows
 
-EULE MCP currently exposes **176 MCP tools**. The catalog is grouped by the work a Revit user or automation agent is trying to accomplish.
+EULE MCP currently exposes **181 MCP tools**. The catalog is grouped by the work a Revit user or automation agent is trying to accomplish.
 
 ## Tool catalog
 
@@ -9,7 +9,7 @@ EULE MCP currently exposes **176 MCP tools**. The catalog is grouped by the work
 | [General Queries and Model Interaction](Tool-Reference-General-Queries) | 25 | Connection routing, model discovery, parameters, grouping, selection, presets, QA, exports |
 | [Tagging and Annotation](Tool-Reference-Tagging-Annotation) | 15 | SmartTags-compatible placement, selected-example templates, retagging, text, lines, dimensions |
 | [Electrical](Tool-Reference-Electrical) | 47 | Circuits, panels, cable types, patch panels, QA, dashboards, voltage drop, fire alarm |
-| [Views, Sheets, and Documentation](Tool-Reference-Documentation) | 24 | Discovery, preview/apply workflows, duplication, naming, parameters, revisions, deletion |
+| [Views, Sheets, CAD, and Documentation](Tool-Reference-Documentation) | 29 | Discovery, CAD import/layer graphics, preview/apply workflows, duplication, naming, revisions, deletion |
 | [Coordination and Clash Detection](Tool-Reference-Coordination) | 15 | Discovery, hard/clearance clashes, presets, reporting, review navigation |
 | [Skills and Quality Assurance](Tool-Reference-Skills-QA) | 16 | Skill execution and authoring, project overrides, administration, parameter QA |
 | [Issue Reports and Delivery QA](Tool-Reference-Reports-Delivery) | 6 | Shared issue model, multi-format export, folder/register/Revit-sheet checks |

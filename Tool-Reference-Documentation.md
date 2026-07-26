@@ -1,6 +1,6 @@
-# Views, Sheets, and Documentation
+# Views, Sheets, CAD, and Documentation
 
-These 24 consolidated tools manage views, sheets, schedules, revisions, view placement, duplication, naming, crop regions, templates, bulk parameters, workflow presets, and controlled deletion.
+These 29 tools manage views, sheets, schedules, CAD imports and layers, revisions, view placement, duplication, naming, crop regions, templates, bulk parameters, workflow presets, and controlled deletion.
 
 Several tools use a `target` or `kind` argument to cover views and sheets through one stable MCP schema.
 
@@ -14,6 +14,51 @@ Several tools use a `target` or `kind` argument to cover views and sheets throug
 | `revit_get_sheet_viewports` | Returns detailed viewport information for one or more sheets. Provide sheetIds (long[]) or sheetNumbers (string[]). Returns viewportId, viewId, viewName, viewType, sheetPosition, detailNumber per viewport. |
 | `revit_find_unplaced_views` | Finds views not placed on any sheet. Optional: viewTypes (string[]), nameFilter (string), includeTemplates (bool), limit (int). |
 | `revit_get_view_sheet_summary` | Returns a high-level summary: total sheets/views, placed vs unplaced, template coverage, title block coverage. |
+
+## CAD imports and layers
+
+These tools expose the model operations from CAD Manager without copying its WPF
+window. MCP arrays replace tree selection, and `presetChanges` replaces the
+save/load dialogs with portable structured data.
+
+| Tool | Description |
+|---|---|
+| `revit_list_cad_imports` | Lists imported and linked CAD instances in a view with layer visibility, halftone, projection line color, line weight, and line pattern. Defaults to the active view. `useViewTemplate=true` reads the assigned template. Returns `presetChanges` in the apply-tool schema. |
+| `revit_preview_set_cad_overrides` | Resolves a CAD override change set without modifying Revit. Each change selects an import by `importInstanceId`, `importName`, or `allImports=true`. Omit `layerName` for the import category or use `layerName="*"` for all layers. |
+| `revit_set_cad_overrides` | Applies reviewed visibility and graphic override changes in one safe transaction. Supports `visible`, `halftone`, `lineColor` (`#RRGGBB`), `lineWeight` (1–16), `linePatternId`/`linePatternName`, and `clearGraphics`. Requires approval. |
+| `revit_preview_copy_cad_overrides` | Previews copying all CAD import/layer settings from a source view to target views. Imports and layers are matched by normalized name. Reports the actual view or template owners that would change. |
+| `revit_copy_cad_overrides` | Copies reviewed CAD import/layer settings from a source view to target views in one safe transaction. Requires approval. |
+
+### Recommended CAD workflow
+
+1. Call `revit_list_cad_imports` for the source or active view.
+2. Prepare a narrow `changes` array, or reuse the returned `presetChanges`.
+3. Call `revit_preview_set_cad_overrides`.
+4. Review requested views, unique settings owners, warnings, and planned categories.
+5. Call `revit_set_cad_overrides` with identical arguments and approve it in Revit.
+
+For cross-view copying, use
+`revit_preview_copy_cad_overrides` → `revit_copy_cad_overrides`.
+
+`useViewTemplate=true` and `useTargetViewTemplates=true` reproduce CAD Manager's
+effective-settings behavior. They modify assigned templates, which can affect
+every view using those templates. Set the option to `false` to target project
+views directly; Revit may reject settings controlled by a template.
+
+Example change set:
+
+```json
+[
+  {
+    "importName": "site.dwg",
+    "layerName": "A-WALL",
+    "visible": true,
+    "halftone": true,
+    "lineColor": "#808080",
+    "lineWeight": 2
+  }
+]
+```
 
 ## Preview
 
