@@ -2,7 +2,7 @@
 
 **EULE MCP** is a local Model Context Protocol connector for Autodesk Revit. It lets supported AI clients inspect an open model, run discipline-specific checks, prepare reports, and perform controlled changes through Revit's supported API execution path.
 
-The system consists of a modeless Revit add-in, a local STDIO bridge, per-Revit-process named pipes, explicit approval controls, and 181 exposed MCP tools.
+The system consists of a modeless Revit add-in, a local STDIO bridge, per-Revit-process named pipes, explicit approval controls, and 191 exposed MCP tools.
 
 ## Choose a starting point
 
@@ -22,8 +22,8 @@ The system consists of a modeless Revit add-in, a local STDIO bridge, per-Revit-
 
 | Area | Exposed tools | Documentation |
 |---|---:|---|
-| General queries and model interaction | 25 | [Reference](Tool-Reference-General-Queries) |
-| Tagging and annotation | 15 | [Reference](Tool-Reference-Tagging-Annotation) |
+| General queries and model interaction | 27 | [Reference](Tool-Reference-General-Queries) |
+| Element placement and annotation | 20 | [Reference](Tool-Reference-Tagging-Annotation) |
 | Electrical | 47 | [Reference](Tool-Reference-Electrical) |
 | Views, sheets, CAD, and documentation | 29 | [Reference](Tool-Reference-Documentation) |
 | Coordination and clash detection | 15 | [Reference](Tool-Reference-Coordination) |
@@ -31,8 +31,8 @@ The system consists of a modeless Revit add-in, a local STDIO bridge, per-Revit-
 | Issue reports and delivery QA | 6 | [Reference](Tool-Reference-Reports-Delivery) |
 | Standards lookup | 5 | [Reference](Tool-Reference-Standards) |
 | Files, Excel, and configuration | 16 | [Reference](Tool-Reference-Files-Excel-Configuration) |
-| Family creation and IFC | 7 | [Reference](Tool-Reference-Family-IFC) |
-| **Total** | **181** | [Complete catalog](Tools-and-Workflows) |
+| Family types, family creation, and IFC | 10 | [Reference](Tool-Reference-Family-IFC) |
+| **Total** | **191** | [Complete catalog](Tools-and-Workflows) |
 
 ## Supported environment
 

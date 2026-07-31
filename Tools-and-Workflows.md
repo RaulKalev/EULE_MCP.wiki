@@ -1,13 +1,13 @@
 # Tools and Workflows
 
-EULE MCP currently exposes **181 MCP tools**. The catalog is grouped by the work a Revit user or automation agent is trying to accomplish.
+EULE MCP currently exposes **191 MCP tools**. The catalog is grouped by the work a Revit user or automation agent is trying to accomplish.
 
 ## Tool catalog
 
 | Category | Count | Includes |
 |---|---:|---|
-| [General Queries and Model Interaction](Tool-Reference-General-Queries) | 25 | Connection routing, model discovery, parameters, grouping, selection, presets, QA, exports |
-| [Tagging and Annotation](Tool-Reference-Tagging-Annotation) | 15 | SmartTags-compatible placement, selected-example templates, retagging, text, lines, dimensions |
+| [General Queries and Model Interaction](Tool-Reference-General-Queries) | 27 | Connection routing, model discovery, parameters, extensible storage, grouping, selection, presets, QA, exports |
+| [Element Placement and Annotation](Tool-Reference-Tagging-Annotation) | 20 | Placement from DWG locations, alignment against walls/ceilings/floors, SmartTags-compatible tagging, selected-example templates, retagging, text, lines, dimensions |
 | [Electrical](Tool-Reference-Electrical) | 47 | Circuits, panels, cable types, patch panels, QA, dashboards, voltage drop, fire alarm |
 | [Views, Sheets, CAD, and Documentation](Tool-Reference-Documentation) | 29 | Discovery, CAD import/layer graphics, preview/apply workflows, duplication, naming, revisions, deletion |
 | [Coordination and Clash Detection](Tool-Reference-Coordination) | 15 | Discovery, hard/clearance clashes, presets, reporting, review navigation |
@@ -15,7 +15,9 @@ EULE MCP currently exposes **181 MCP tools**. The catalog is grouped by the work
 | [Issue Reports and Delivery QA](Tool-Reference-Reports-Delivery) | 6 | Shared issue model, multi-format export, folder/register/Revit-sheet checks |
 | [Standards Lookup](Tool-Reference-Standards) | 5 | Source validation, offline indexing, search, contextual retrieval |
 | [Files, Excel, and Configuration](Tool-Reference-Files-Excel-Configuration) | 16 | Policy-scoped files, workbook reads/writes, scoped JSON configuration |
-| [Family Creation and IFC](Tool-Reference-Family-IFC) | 7 | DWG-to-Detail-Item family creation and IFC Space-to-Room |
+| [Family Types, Family Creation, and IFC](Tool-Reference-Family-IFC) | 10 | Family type duplication and editing, DWG-to-Detail-Item family creation, IFC Space-to-Room |
+
+Each tool is counted once, on the page that owns it. `revit_list_clashable_links` and `ifc_list_links` are cross-referenced from General Queries but counted under Coordination and Family/IFC respectively.
 
 ## How to use the catalog
 

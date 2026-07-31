@@ -80,6 +80,71 @@ For a safe whole-model first pass, use:
 Export the grouped fire-alarm-device results to Excel with Nimetus, Tähis, Tootja, and Mudel columns.
 ```
 
+## Placing items from a DWG
+
+Layer names differ per project and a 2D drawing carries no mounting height, so the connector asks for both rather than guessing.
+
+```text
+Which layers in the imported DWG hold device locations?
+
+Read the points on E-SOCKET-SYM and tell me whether the drawing carries a mounting height.
+
+Place the socket family at every location on E-SOCKET-SYM, 1100 above Level 1.
+```
+
+Placing at a level plus an offset — the usual answer when the drawing is flat:
+
+```json
+{
+  "layers": ["E-SOCKET-SYM"],
+  "familyName": "Socket",
+  "typeName": "Double",
+  "elevationMode": "level",
+  "levelName": "Level 1",
+  "offsetMm": 1100,
+  "applyBlockRotation": true
+}
+```
+
+Running it again after adding a layer places only the new locations: `skipExisting` is on by default and matches in plan, so devices already at 1100 still match marks drawn at 0.
+
+## Aligning elements against surfaces
+
+```text
+Preview moving the selected detectors against the ceiling and tell me what they would land on.
+
+Move them against the ceiling with a 5 mm gap.
+
+The walls come from the linked IFC and are mapped to Generic Models — align these devices to the wall anyway.
+```
+
+The last one needs no special argument: surfaces are classified by measured face orientation, not category. When something is not found, check the 3D view the search ran in — it is reported back as `searchViewName`, and an active section box hides geometry from the rays.
+
+## Family types
+
+```text
+List the lighting device types with their writable parameters.
+
+Duplicate type 123456 into DN100 and DN150 with matching diameters.
+
+Rename that type to ATS-01 and set its Comments.
+```
+
+One source type into several named variants, in a single approved call:
+
+```json
+{
+  "entity": "familyTypes",
+  "typeIds": [123456],
+  "variants": [
+    { "name": "DN100", "parameters": { "Diameter": "100 mm", "Comments": "Riser" } },
+    { "name": "DN150", "parameters": { "Diameter": "150 mm" } }
+  ]
+}
+```
+
+Numbers go through Revit's own display-unit parser, so `"200"` and `"200 mm"` both mean 200 mm in a metric model.
+
 ## Tagging
 
 ```text

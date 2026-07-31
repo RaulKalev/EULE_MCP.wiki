@@ -1,4 +1,26 @@
-# Family Creation and IFC Space-to-Room
+# Family Types, Family Creation, and IFC Space-to-Room
+
+These 10 tools cover working with family types inside a project, creating Detail Item families from DWG, and converting linked IFC spaces into native Revit rooms.
+
+## Family types
+
+Find a type, duplicate it, name the copy, and set its type parameters — plus rename and re-parameterise types that already exist. Both loadable family types (`FamilySymbol`) and system types (`WallType`, `DuctType`, `TextNoteType`, …) are supported.
+
+| Tool | Description |
+|---|---|
+| `revit_list_family_types` | Lists family types (loadable family symbols and system types) in the active document, with the typeIds used by revit_duplicate (entity=familyTypes) and revit_edit_family_types. Filter by category, familyName, typeName or typeIds. Options: includeSystemTypes, includeLoadableTypes, includeInstanceCounts, includeParameters (writable type parameters and their current values), limit (default 100). |
+| `revit_preview_edit_family_types` | Previews family type renames and type parameter edits WITHOUT changes. Same arguments as revit_edit_family_types. Returns the planned name change plus, per parameter, its current value, whether it is writable, and whether the new value parses. |
+| `revit_edit_family_types` | Renames family types and sets their type parameter values. Requires approval. Either edits ([{typeId, newName, parameters}], each type gets its own name and values) or typeIds/familyName/typeName with newName and/or parameters applied to all of them. Numeric values are written in project display units ('200' or '200 mm'). Renaming a type changes it for every placed instance. Run revit_preview_edit_family_types first. |
+
+Duplication runs through the shared duplicate tools with `entity=familyTypes`: `revit_preview_duplicate` and `revit_duplicate`, documented in [Views, Sheets, and CAD](Tool-Reference-Documentation). Name the copies with `newTypeNames` or `nameSuffix`/`namePrefix`, and set their values with `parameterOverrides` — or use `variants` (`[{name, parameters}]`) to turn one source type into several named variants with differing values in a single approved call.
+
+Points worth knowing:
+
+- Numeric values go through Revit's own display-unit parser, so `"200"` and `"200 mm"` mean what they say in the project's units.
+- Type names must be unique inside their family. A copy whose name is taken gets a numeric suffix and the change is reported; renaming an existing type onto a taken name is blocked rather than silently altered.
+- `requireAllParameters` rolls a copy back if any of its parameters cannot be set, so the model never keeps a half-configured type.
+
+See [`docs/family-types.md`](https://github.com/RaulKalev/EULE_MCP/blob/main/docs/family-types.md) for the full reference.
 
 ## Family creation
 
