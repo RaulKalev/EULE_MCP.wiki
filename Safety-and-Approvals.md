@@ -35,7 +35,15 @@ A model-related approval captures:
 - a document change stamp maintained from `DocumentChanged` events;
 - selected element IDs when the request uses `useSelection=true`.
 
-Execution is rejected if the document, change stamp, or captured selection no longer matches. Pending approvals are capped at 64 and expire after ten minutes.
+Execution is rejected if the document, change stamp, or captured selection no longer matches. Pending approvals are capped at 64 and expire after ten minutes. A read-only tool's temporary setup, always rolled back, does not count as a change.
+
+Deletes (`revit_delete` of elements, views and sheets, and `revit_delete_view_filters`) are meant to wait for the user. They read their targets by id again when they run and skip what is gone, so:
+
+- other changes to the model do not invalidate them, and the result warns that the model changed in between;
+- they stay valid for 24 hours;
+- without a `document` argument they stay on the document active at the request, also if the user has since switched projects; a closed document still rejects them.
+
+Direct Edit does not bypass them.
 
 ## Background lane
 

@@ -17,7 +17,7 @@ The connector saves its normal window position and size locally. Closing or mini
 - **Start Connector** opens the named-pipe listener and registers the Revit instance.
 - **Stop Connector** stops accepting new requests.
 - **Panic Stop** rejects pending work and disconnects the connector.
-- **Make This Project Active** makes this Revit process the preferred routing target.
+- **Make This Project Active** makes this Revit process the shared default, for agent sessions that have not pinned a window of their own.
 
 The add-in also starts the connector automatically after loading so AppLoader reloads do not require a manual restart.
 
@@ -31,11 +31,11 @@ Keep approval enabled for routine company work. Direct Edit is intended for cont
 
 Every Revit process owns a unique pipe and instance registration. Requests are routed in this order:
 
-1. explicitly selected process;
-2. highest Revit version;
-3. most recently started instance.
+1. the window this session pinned with `revit_select_instance`;
+2. the shared default from **Make This Project Active**;
+3. the only running instance.
 
-Use `revit_list_instances` to inspect the current order and `revit_select_instance` or **Make This Project Active** to change it.
+With several instances and no pin, requests are refused until one is chosen, and a pinned window that was closed fails the call: requests never fall back to another window. A session's pin is held in that bridge's memory, so sessions on one Windows account cannot redirect each other, and a later click on the button does not move a pinned session. `revit_select_instance processId=0` clears the pin. `revit_list_instances` shows both the session's pin and the shared default.
 
 ## Logs
 

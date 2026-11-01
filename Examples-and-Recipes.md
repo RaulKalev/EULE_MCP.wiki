@@ -273,4 +273,32 @@ Before an action, ask the client to:
 4. wait for Revit approval;
 5. validate the result after execution.
 
+## Add a filter to a view and leave the graphics to the user
+
+```text
+Create a view filter for Data Devices with no Comments and add it to "01_1.korrus - Side". Show me the preview first, with every view it affects.
+```
+
+The view's template controls filters, so the filter goes on the template, and the preview lists the views that get it.
+
+## Colour rooms by a parameter
+
+```text
+Draw a filled region in each room on this plan: type "Red" for Koridor, "Green" for Fuajee. Preview first and list the rooms you skip.
+```
+
+## Fix a sheet without looking at a picture
+
+```text
+Check sheet 5-31 for overlapping text, then read the title block values of all 5-3x sheets and tell me what differs.
+```
+
+## Read what a view shows
+
+```json
+{ "view": "active", "scope": "annotation", "pageSize": 200, "compact": true }
+```
+
+Pass this to `revit_get_elements_info`. Start with `revit_count_elements view=active` on a large view.
+
 Browse the exact names and descriptions in [Tools and Workflows](Tools-and-Workflows).

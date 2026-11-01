@@ -72,7 +72,7 @@ The client configuration launches `RevitMCP.Bridge.exe` over STDIO and supplies 
 3. In the modeless window, select **Start Connector**.
 4. Confirm that the status chip is green and reads **Running**.
 
-If more than one supported Revit instance is open, use **Make This Project Active** or the `revit_select_instance` tool to control routing.
+If more than one supported Revit instance is open, `revit_select_instance` pins this session to one of them; **Make This Project Active** sets the default for sessions that have not chosen.
 
 ## 6. Verify the connection
 

@@ -19,6 +19,8 @@
 - [Standards](Tool-Reference-Standards)
 - [Files, Excel, Configuration](Tool-Reference-Files-Excel-Configuration)
 - [Family Types, Creation, and IFC](Tool-Reference-Family-IFC)
+- [View Filters](Tool-Reference-View-Filters)
+- [Filled Regions](Tool-Reference-Filled-Regions)
 
 ## Administration
 

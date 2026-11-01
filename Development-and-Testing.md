@@ -65,6 +65,10 @@ When adding or consolidating tools:
 4. add or revise a practical example when the workflow is not self-evident;
 5. keep the README as an overview and link into the wiki instead of duplicating the catalog.
 
+## Live testing
+
+Unit tests do not show what Revit draws or returns. [`docs/integration/ai-test-runbook-134-143.md`](https://github.com/RaulKalev/EULE_MCP/blob/main/docs/integration/ai-test-runbook-134-143.md) is a step-by-step runbook for an agent, per issue, with expected results.
+
 ## Code constraints
 
 - C# only; WPF for UI.

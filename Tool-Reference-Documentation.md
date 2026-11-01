@@ -1,6 +1,6 @@
 # Views, Sheets, CAD, and Documentation
 
-These 29 tools manage views, sheets, schedules, CAD imports and layers, revisions, view placement, duplication, naming, crop regions, templates, bulk parameters, workflow presets, and controlled deletion.
+These 31 tools manage views, sheets, schedules, CAD imports and layers, revisions, view placement, duplication, naming, crop regions, templates, bulk parameters, workflow presets, and controlled deletion.
 
 Several tools use a `target` or `kind` argument to cover views and sheets through one stable MCP schema.
 
@@ -14,6 +14,28 @@ Several tools use a `target` or `kind` argument to cover views and sheets throug
 | `revit_get_sheet_viewports` | Returns detailed viewport information for one or more sheets. Provide sheetIds (long[]) or sheetNumbers (string[]). Returns viewportId, viewId, viewName, viewType, sheetPosition, detailNumber per viewport. |
 | `revit_find_unplaced_views` | Finds views not placed on any sheet. Optional: viewTypes (string[]), nameFilter (string), includeTemplates (bool), limit (int). |
 | `revit_get_view_sheet_summary` | Returns a high-level summary: total sheets/views, placed vs unplaced, template coverage, title block coverage. |
+
+## Title block values
+
+`revit_get_titleblock_values` returns each sheet's title block family and type, the sheet's and the instance's values, the real size in mm and the matching ISO size, and warns when the written format does not match the real size or dates and versions differ between sheets. It cannot check text overflowing a label, because the Revit API does not say which parameter a label shows or how wide it is.
+
+To write instance values: `revit_set_parameters_bulk entity=sheets includeTitleBlockInstance=true`.
+
+| Tool | Description |
+|---|---|
+| `revit_get_titleblock_values` | Reads the title block values of sheets and checks them: the title block family and type, the sheet's and the title block instance's parameter values, the real size in mm and the matching ISO size (A4...A0 and extended formats like A3x3). Warnings (also in findings with a code): the written format does not match the real size, dates or versions differ between the sheets. The format, date and version parameters are found by common English and Estonian names, or named explicitly. The Revit API does not say which parameter a label shows or how wide it is, so text overflow is not checked: use revit_export_view_image and revit_check_annotation_overlaps. Write with revit_set_parameters_bulk entity=sheets includeTitleBlockInstance=true. |
+
+## View images
+
+`revit_export_view_image` returns the PNG and `imageTransform`, which maps pixels to model mm, or sheet mm on a sheet:
+
+`model point = originMm + rightDirection * px * mmPerPx - upDirection * py * mmPerPx`
+
+The image is not just the crop: grids and annotation reaching past it make it larger on any side, so the mapping is measured from a temporary line in a second export, rolled back afterwards. `contentBoxPx` says where the crop is. `imageTransform` is null, with `imageTransformNote`, for a view without an active crop, a 3D view, or when the line does not show.
+
+| Tool | Description |
+|---|---|
+| `revit_export_view_image` | Exports a view as PNG and returns the image so you can check placements visually. viewId (default active view); cropToRoom (room number, plan views) or bboxMm {minX,minY,maxX,maxY}; marginMm (default 1000); pixelSize (default 2000); highlightElementIds or highlightIds drawn red. Temporary crop/highlight is rolled back. imageTransform maps pixels to coordinates so positions can be measured on the image; it comes from a temporary line in a second export: {widthPx, heightPx, mmPerPx, coordinateSystem (model \| sheet), originMm (the top-left pixel), rightDirection, upDirection, contentBoxPx (where the crop is; grids and annotation can make the image larger on any side)}. Model point = originMm + rightDirection*px*mmPerPx - upDirection*py*mmPerPx. It is null, with imageTransformNote, for a view without an active crop, a 3D view, or when it could not be measured. |
 
 ## CAD imports and layers
 
@@ -77,7 +99,7 @@ Example change set:
 | `revit_duplicate` | Duplicates views/sheets/family types. Requires approval. Run revit_preview_duplicate first. entity=sheets: sourceSheetIds or sourceSheetNumbers (empty shell, same titleblock + copied params). entity=views: viewIds; duplicateOption, nameSuffix, namePrefix. entity=familyTypes: typeIds (or familyName/typeName); name the copies with newTypeNames or nameSuffix/namePrefix, and set their type parameters with parameterOverrides or variants — see [Family Types](Tool-Reference-Family-IFC). |
 | `revit_create_sheets_from_table` | Creates multiple sheets from a table. Requires approval. Required: rows (array of {sheetNumber, sheetName, ...params}), titleBlockId. Run revit_preview_create_sheets_from_table first. |
 | `revit_apply_view_template` | Applies a view template to one or more views. Requires approval. Required: viewTemplateId (from revit_list_view_templates), viewIds or (viewTypes + nameFilter). |
-| `revit_set_parameters_bulk` | Sets parameters on multiple views/sheets in one transaction. Requires approval. parameters = name→value map (e.g. {"Märkus": "Rev A"}). entity=views: viewIds or viewTypes+nameFilter, includeTemplates, limit. entity=sheets: sheetIds or sheetNumbers, nameFilter. |
+| `revit_set_parameters_bulk` | Sets parameters on multiple views/sheets in one transaction. Requires approval. parameters = name→value map (e.g. {"Märkus": "Rev A"}). entity=views: viewIds or viewTypes+nameFilter, includeTemplates, limit. entity=sheets: sheetIds or sheetNumbers, nameFilter, includeTitleBlockInstance=true also writes parameters the sheet does not have to the title block instance on the sheet. |
 | `revit_rename` | Renames views/sheets. Requires approval. Run revit_preview_rename first. mode=FindReplace\|PrefixSuffix\|Template\|RegexFindReplace. entity=views: viewIds or viewTypes+nameFilter. entity=sheets: target (Name\|Number\|Both), sheetIds/nameFilter/numberFilter. |
 
 ## Destructive operations

@@ -17,8 +17,10 @@
 | Bridge cannot connect | Start the connector in Revit and verify a live instance registration exists |
 | Client cannot see MCP tools | Re-run the client registration script, verify its MCP configuration, and restart the client |
 | `Transport closed` | Start a new client session so it launches a fresh bridge process |
-| Calls reach the wrong model | Use **Make This Project Active**, `revit_list_instances`, and `revit_select_instance` |
-| Approval is rejected | The document, model change stamp, selection, or ten-minute approval window may have changed; preview and submit again |
+| Calls reach the wrong model | Check `revit_list_instances`, then pin this session with `revit_select_instance` |
+| "The pinned Revit instance is not reachable" | The shared default names a closed Revit, or this session's pin does. Pin the running one with `revit_select_instance`, or click **Make This Project Active** in it |
+| Approval is rejected | The document, model change stamp, selection, or ten-minute approval window may have changed; preview and submit again. A delete only needs its document open, for 24 hours |
+| `imageTransform` is null | The view has no active crop, is a 3D view, or hides Lines; `imageTransformNote` says which. Pass `bboxMm` or `cropToRoom` for a plan, or crop the view |
 | Write reports `transaction_failed` | Inspect the Revit failure message and journal; the transaction did not commit |
 | Revit 2024 lacks IFC Space-to-Room | This feature is intentionally excluded from the `net48` target |
 | Build uses the wrong SDK | Check `global.json` and the output of `dotnet --version` |
